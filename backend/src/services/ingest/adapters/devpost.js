@@ -50,7 +50,7 @@ exports.fetchDevpostHackathons = async () => {
                 startDate: new Date(),
                 mode: 'REMOTE',
                 teamSize: 4,
-                image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?w=800',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800',
                 prizePool: '$50,000',
                 sourceUrl: 'https://devpost.com/software/generative-ai-global-hackathon',
                 participantCount: 1420,

@@ -1,35 +1,17 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { useScroll, motion } from 'framer-motion';
-import Skiper19ScrollStroke from '../components/ui/Skiper19ScrollStroke';
+import { motion } from 'framer-motion';
 import ScrollStatsBanner from '../components/ui/ScrollStatsBanner';
 
 export default function Home() {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ['start start', 'end end'],
-    });
-
     return (
         <div
-            ref={containerRef}
             className="relative min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-transparent dark:text-white flex flex-col"
         >
             {/* Ambient Background Glow Spots */}
             <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[130px] dark:bg-blue-600/15" />
             <div className="pointer-events-none absolute top-[900px] -left-40 h-[600px] w-[600px] rounded-full bg-indigo-500/10 blur-[150px] dark:bg-indigo-600/15" />
             <div className="pointer-events-none absolute top-[1800px] right-10 h-[500px] w-[500px] rounded-full bg-cyan-500/10 blur-[140px] dark:bg-cyan-500/10" />
-
-            {/* Skiper19 Scroll-Driven SVG Stroke Track */}
-            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden flex justify-center">
-                <div className="relative w-full max-w-[1400px] h-full">
-                    <Skiper19ScrollStroke
-                        scrollYProgress={scrollYProgress}
-                        className="absolute -right-24 md:-right-10 lg:right-0 top-6 w-[850px] md:w-[1150px] lg:w-[1350px] max-w-none opacity-85 dark:opacity-95"
-                    />
-                </div>
-            </div>
 
             <main className="relative z-10 px-6 sm:px-10 py-16 max-w-[1200px] mx-auto flex-1 w-full">
                 {/* Hero Section */}

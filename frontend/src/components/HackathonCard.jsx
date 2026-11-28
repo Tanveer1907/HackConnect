@@ -4,9 +4,10 @@ import { useAuth } from '../context/AuthContext';
 
 export default function HackathonCard({ hackathon }) {
     const { user } = useAuth();
+    const userId = user?._id || user?.id;
     const isRegistered = Boolean(
-        hackathon.registeredUsers?.some(
-            u => (u?._id || u?.id || u) === (user?._id || user?.id)
+        userId && hackathon.registeredUsers?.some(
+            u => (u?._id || u?.id || u) === userId
         )
     );
 
@@ -21,8 +22,12 @@ export default function HackathonCard({ hackathon }) {
             <div className="h-44 bg-gray-100 relative dark:bg-slate-800">
                 <img
                     src={hackathon.image || '/assets/hackathons/default-hackathon.jpg'}
+                    onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/assets/hackathons/default-hackathon.jpg';
+                    }}
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 dark:opacity-80"
-                    alt={hackathon.title}
+                    alt={hackathon.title || 'Hackathon'}
                 />
                 
                 {/* Registered Badge */}
@@ -73,7 +78,7 @@ export default function HackathonCard({ hackathon }) {
                     </div>
                     <div className="text-right">
                         <div className="text-[10px] font-bold text-slate-500 uppercase">{hackathon.isStartsIn ? 'STARTS IN' : 'DEADLINE'}</div>
-                        <div className={`text-xs font-bold ${hackathon.isStartsIn ? 'text-slate-900 dark:text-white' : 'text-red-500 dark:text-red-400 dark:drop-shadow-[0_0_5px_rgba(248,113,113,0.5)]'}`}>{hackathon.deadline}</div>
+                        <div className={`text-xs font-bold ${hackathon.isStartsIn ? 'text-slate-900 dark:text-white' : 'text-red-500 dark:text-red-400 dark:drop-shadow-[0_0_5px_rgba(248,113,113,0.5)]'}`}>{deadlineStr}</div>
                     </div>
                 </div>
 

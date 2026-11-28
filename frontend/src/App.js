@@ -49,7 +49,7 @@ const AppContent = () => {
   const isChat = location.pathname === '/chat';
 
   return (
-    <div className={`App flex flex-col font-sans antialiased ${isChat ? 'h-screen overflow-hidden' : 'min-h-screen'} bg-slate-50 text-slate-800 transition-colors duration-300 dark:text-slate-200 dark:bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] dark:from-slate-900 dark:via-[#0f172a] dark:to-black`}>
+    <div className={`App flex flex-col font-sans antialiased ${isChat ? 'h-screen overflow-hidden' : 'min-h-screen'} w-full overflow-x-hidden min-w-0 bg-slate-50 text-slate-800 transition-colors duration-300 dark:text-slate-200 dark:bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] dark:from-slate-900 dark:via-[#0f172a] dark:to-black`}>
       <ScrollToTop />
       <Navbar />
       <Routes>
